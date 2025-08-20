@@ -1,0 +1,232 @@
+*{
+    font-family: Tahoma;
+}
+body{
+    min-height: 97vh;
+}
+.head{
+    height: 9vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    color: #4b82f0;
+}
+.head h1, .head span{
+    cursor: pointer;
+}
+.login{
+    width: 400px;
+    height: 370px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    padding: 10px;
+    border-radius: 1rem;
+    color: white;
+    background-color: #4b82f0;
+}
+.login h1{
+    text-align: center;
+}
+.login p{
+    font-size: 18px;
+}
+.login input{
+    width: 98%;
+    height: 40px;
+    outline: none;
+    font-size: 18px;
+    border: none;
+    border-radius: 1rem;
+}
+.incorrect{
+    font-size: 15px;
+    color: #ff9e9e;
+    opacity: 0;
+}
+.login button{
+    padding: 6px 36px;
+    font-size: 20px;
+    border: none;
+    border-radius: 1rem;
+    cursor: pointer;
+    color: #4b82f0;
+    background-color: white;
+}
+.login button:hover{
+    opacity: .9;
+}
+.home{
+    height: 77vh;
+    padding: 30px 193px;
+}
+.home h2{
+    background-color: #4b82f0;
+    color: white;
+    padding: 5px;
+}
+.exams{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.subjects{
+    border-radius: 1rem;
+    padding: 45px 0px;
+    text-align: center;
+    background-color: #4b82f0;
+    color: white;
+    cursor: pointer;
+    font-size: 20px;
+}
+.subjects:hover{
+    opacity: .9;
+}
+.container{
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 85vh;
+    margin-top: 10px;
+}
+.container-0{
+    margin-top: 20px;
+    min-height: 30vh;
+    display: flex;
+    justify-content: center;
+}
+.instr{
+    width: 50%;
+    background-color: #4b82f0;
+    padding: 10px;
+    border-radius: 1rem;
+}
+.instruction{
+    background-color: white;
+    padding: 20px;
+    border-radius: 1rem;
+}
+.instruction h1{
+    text-align: center;
+}
+.unworked{
+    padding: 20px 20px;
+    margin-bottom: 10px;
+    border-radius: 1rem;
+    background-color: #4b82f073;
+}
+.block1, .block2, .block3{
+    min-height: 100%;
+    border-radius: 1rem;
+    background-color: #4b82f0;
+}
+.block1{
+    padding: 10px;
+    width: 15%;
+}
+.block2{
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    gap: 10px;
+}
+.block3{
+    padding: 10px;
+    width: 20%;
+}
+.tools{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    justify-content: space-evenly;
+    background-color: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    padding: 5px;
+}
+.time, .hider{
+    margin-top: 10px;
+    background-color: white;
+    border-radius: 1rem;
+    text-align: center;
+    padding: 10px 0px;
+    font-size: 18px;
+    cursor: pointer;
+}
+.tools h2{
+    text-align: center;
+    padding: 10px;
+}
+.tools label{
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 1rem;
+    background-color: #3679ff;
+    color: white;
+}
+.screen{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+}
+.question, .answer, .controls{
+    background-color: white;
+    padding: 10px 20px;
+    font-size: 18px;
+    border-radius: 1rem;
+}
+.question{
+    min-height: 25vh;
+}
+.answer{
+    min-height: 30vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 15px;
+}
+.controls{
+    display: flex;
+    justify-content: space-between;
+}
+.controls button, .instruction button{
+    background-color: #4b82f0;
+    color: white;
+    border: none;
+    cursor: pointer;
+    padding: 15px 35px;
+    border-radius: .5rem;
+}
+.controls button:hover{
+    opacity: .9;
+}
+.block3 h2{
+    border-radius: 1rem;
+    padding: 5px 10px;
+    background-color: white;
+    color: #4b82f0;
+}
+.questionNoBtns{
+    min-height: 80%;
+    padding: 5px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 3px;
+}
+
+.questionNoBtns button{
+    border-radius: .2rem;
+    max-height: 30px;
+    cursor: pointer;
+}
+.filled{
+    background: rgb(60, 60, 60);
+    color: white;
+}
+.flagged{
+    border: groove #ff2525;
+}

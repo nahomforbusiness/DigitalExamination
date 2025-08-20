@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Examination</title>
+    <link rel="stylesheet" href="Sources/style.css">
+</head>
+<body>
+    <div class="head">
+        <h1>Digital Examination</h1>
+        <span>Home</span>
+        <span>Account</span>
+        <span>Contact</span>
+    </div>
+    <div class="body">
+
+    </div>
+    
+
+    <script>
+        const body = document.querySelector(".body")
+
+        if(localStorage.getItem("login") === null){
+            loginPage()
+        }
+        else{
+            home()
+        }
+
+        function loginPage(){
+            body.innerHTML = `<div class="login"><h1>Login</h1><p>Username</p><input type="text" id="username"><p>Password</p><input type="password" id="password"><p class="incorrect">Incorrect username or password</p><button id="button">Login</button></div>`
+            const username=document.getElementById("username")
+            const password=document.getElementById("password")
+            const button=document.getElementById("button")
+            const incorrect=document.querySelector(".incorrect")
+            button.addEventListener("click", ()=>{
+                if(username.value==="7855648"&&password.value==="3916"){
+                    localStorage.setItem("login", "loggedin")
+                    alert("Logged in")
+                    home()
+                }
+                else{
+                    incorrect.style.opacity="1";
+                }
+            })
+        }
+        
+        function home(){
+            body.innerHTML = `<div class="home"><h2>My Exams</h2><div class="exams"></div></div>`
+            const subs = ["MATHEMATICS", "ENGLISH", "PHYSICS", "APTITUDE", "CHEMISTRY", "BIOLOGY"]
+            const myExams = document.querySelector(".exams")
+
+            for(let i = 0; i < subs.length; i++){
+                myExams.insertAdjacentHTML("beforeend", `<div class="subjects">${subs[i]}</div>`)
+            }
+
+            const subjects = document.querySelectorAll(".subjects")
+            for(let j = 0; j < subs.length; j++){
+                subjects[j].addEventListener("click", ()=>{
+                    letStart(subs[j])
+                })
+            }
+
+        }
+
+        function letStart(subject){
+            body.innerHTML = `<div class="container-0"><div class="instr"><div class="instruction"><h1>Instruction</h1><h4>TEST CODE: 49</h4><h4>SUBJECT CODE: 10</h4><h4>TIME ALLOWED: 3 HOURS</h4><h3>GENERAL DIRECTIONS</h3>
+                            <p>THIS BOOKLET CONTAINS <b>${subject}</b> EXAMINATION FOR THE <b>NATURAL SCIENCE</b> CANDIDATES ONLY. THE CODE FOR THIS SUBJECT IS 10 AND THE CODE FOR THIS PARTICULAR BOOKLET IS 49 PLEASE COPY THIS CODES ON YOUR ANSWER SHEETS WHERE THE READER'S BOOKLET CODE AND SUBJECT CODE THEN BLACKEN THE CORRESPONDING BOXES IN THE COLUMNS BELOW EACH NUMBER.</p>
+                            <button class = "starter">Start Attempt</button></div></div></div>`
+            const starter = document.querySelector(".starter")
+            starter.addEventListener("click", ()=>{
+                if(localStorage.getItem("tested") === null){
+                    window.location.href = `${subject}.html`
+                }
+                else{
+                    alert("Test Allowed Once")
+                }
+                
+            })
+        }
+    </script>
+</body>
+</html>
